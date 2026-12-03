@@ -12,7 +12,7 @@ En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pon
 ## 🚀 Demostraciones en Vivo
 Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-studio/buglens-reproducer/issues):
 * **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-studio/buglens-reproducer/issues/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
-* **[Issue #3](https://github.com/Neverland-studio/buglens-reproducer/issues/3), [Issue #2](https://github.com/Neverland-studio/buglens-reproducer/issues/2) y [Issue #1](https://github.com/Neverland-studio/buglens-reproducer/issues/1):** Pruebas de validación multi-archivo en distintos módulos.
+* **[Issue #3](https://github.com/Neverland-atelier/buglens-reproducer/issues/3), [Issue #2](https://github.com/Neverland-atelier/buglens-reproducer/issues/2) y [Issue #1](https://github.com/Neverland-atelier/buglens-reproducer/issues/1):** Pruebas de validación multi-archivo en distintos módulos.
 
 ## 📦 Cómo instalar BugLens en tu propio repositorio
 Agrega un archivo `.github/workflows/buglens.yml` en tu proyecto con este contenido y guarda tu `GEMINI_API_KEY` en los *Secrets* de tu repositorio:
@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Neverland-studio/buglens-reproducer@v2.0.0
+      - uses: Neverland-atelier/buglens-reproducer@v2.0.0
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
