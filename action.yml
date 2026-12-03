@@ -1,6 +1,6 @@
 name: 'BugLens AI Bug Reproducer'
 description: 'Reproduce automáticamente bugs reportados en Issues generando tests unitarios (Python/JS) y proponiendo la solución con Gemini AI.'
-author: 'Neverland-studio'
+author: 'Neverland-atelier'
 branding:
   icon: 'search'
   color: 'purple'
