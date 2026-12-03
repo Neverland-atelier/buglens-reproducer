@@ -11,7 +11,6 @@ client = genai.Client(api_key=api_key)
 
 issue_titulo = os.environ.get("ISSUE_TITLE", "Error reportado")
 issue_cuerpo = os.environ.get("ISSUE_BODY", "")
-issue_num = os.environ.get("ISSUE_NUMBER", "1")
 
 archivos_codigo = ""
 extensiones = ["**/*.py", "**/*.js", "**/*.ts"]
@@ -42,12 +41,12 @@ Archivos del repositorio:
 
 Responde en el MISMO IDIOMA en el que está escrito el Issue (español o inglés).
 Genera un objeto JSON con exactamente estas 6 claves:
+- "idioma": "en" si el Issue está en inglés, o "es" si está en español.
 - "lenguaje": "python" o "javascript" según el archivo afectado.
 - "archivo_afectado": ruta exacta del archivo con el error (ejemplo: "juego.py" o "calculadora.js").
 - "test_code": Código completo y sintácticamente perfecto del test unitario (si es Python usa `pytest` con `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR cuando el código esté arreglado, y FALLAR con el código actual con bug.
-- "causa_raiz": Explicación clara (máximo 3 líneas) de en qué archivo y función ocurre el bug.
-- "fragmento_original": El fragmento exacto de código actual (tal cual aparece en el archivo) que contiene el error.
-- "fragmento_corregido": El mismo fragmento de código pero ya corregido para solucionar el bug.
+- "causa_raiz": Explicación clara (máximo 3 líneas, en el mismo idioma del Issue) de en qué archivo y función ocurre el bug.
+- "archivo_corregido": El contenido COMPLETO y funcional del archivo afectado con el bug ya corregido (manteniendo sus demás funciones intactas).
 """
 
 print("🤖 Analizando código, sintetizando test y preparando parche...")
