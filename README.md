@@ -11,8 +11,8 @@ En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pon
 
 ## 🚀 Demostraciones en Vivo
 Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-atelier/buglens-reproducer/issues):
-* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-atelier/buglens-reproducer/issues/5):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
-* **[Issue #3](https://github.com/Neverland-atelier/buglens-reproducer/issues/4), [Issue #2](https://github.com/Neverland-atelier/buglens-reproducer/issues/3) y [Issue #1](https://github.com/Neverland-atelier/buglens-reproducer/issues/2):** Pruebas de validación multi-archivo en distintos módulos.
+* **[Issue #5 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-atelier/buglens-reproducer/issues/5):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
+* **[Issue #4](https://github.com/Neverland-atelier/buglens-reproducer/issues/4), [Issue #3](https://github.com/Neverland-atelier/buglens-reproducer/issues/3) y [Issue #2](https://github.com/Neverland-atelier/buglens-reproducer/issues/2):** Pruebas de validación multi-archivo en distintos módulos.
 
 ## 📦 Cómo instalar BugLens en tu propio repositorio
 Agrega un archivo `.github/workflows/buglens.yml` en tu proyecto con este contenido y guarda tu `GEMINI_API_KEY` en los *Secrets* de tu repositorio:
