@@ -11,10 +11,11 @@ client = genai.Client(api_key=api_key)
 
 issue_titulo = os.environ.get("ISSUE_TITLE", "Error reportado")
 issue_cuerpo = os.environ.get("ISSUE_BODY", "")
+issue_num = os.environ.get("ISSUE_NUMBER", "1")
 
 archivos_codigo = ""
 extensiones = ["**/*.py", "**/*.js", "**/*.ts"]
-ignorados = ["reproducer.py", "test_bug.py", "test_bug.js", "node_modules", "venv", "__pycache__", ".github"]
+ignorados = ["reproducer.py", "test_bug.py", "test_bug.js", "tests/", "node_modules", "venv", "__pycache__", ".github"]
 
 lenguaje_detectado = "python"
 
@@ -39,14 +40,17 @@ Descripción: {issue_cuerpo}
 Archivos del repositorio:
 {archivos_codigo}
 
-Genera un objeto JSON con exactamente estas 4 claves:
+Responde en el MISMO IDIOMA en el que está escrito el Issue (español o inglés).
+Genera un objeto JSON con exactamente estas 6 claves:
 - "lenguaje": "python" o "javascript" según el archivo afectado.
-- "test_code": Código completo y sintácticamente perfecto del test unitario (si es Python usa `pytest` con una función llamada `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR si el código estuviera bien, y FALLAR con el código actual con bug.
-- "causa_raiz": Explicación breve y clara (máximo 3 líneas en español) de en qué archivo y función ocurre el bug.
-- "solucion_sugerida": El bloque de código corregido listo para reemplazar la función dañada.
+- "archivo_afectado": ruta exacta del archivo con el error (ejemplo: "juego.py" o "calculadora.js").
+- "test_code": Código completo y sintácticamente perfecto del test unitario (si es Python usa `pytest` con `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR cuando el código esté arreglado, y FALLAR con el código actual con bug.
+- "causa_raiz": Explicación clara (máximo 3 líneas) de en qué archivo y función ocurre el bug.
+- "fragmento_original": El fragmento exacto de código actual (tal cual aparece en el archivo) que contiene el error.
+- "fragmento_corregido": El mismo fragmento de código pero ya corregido para solucionar el bug.
 """
 
-print("🤖 Analizando código multi-lenguaje con salida JSON estructurada...")
+print("🤖 Analizando código, sintetizando test y preparando parche...")
 response = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=prompt,
@@ -64,4 +68,4 @@ with open(test_filename, "w", encoding="utf-8") as f:
 with open("diagnostico_ia.json", "w", encoding="utf-8") as f:
     json.dump(datos, f, ensure_ascii=False, indent=2)
 
-print(f"✅ Test generado en '{test_filename}' y diagnóstico guardado.")
+print(f"✅ Diagnóstico y parche preparados para '{datos.get('archivo_afectado')}'.")
