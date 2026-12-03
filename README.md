@@ -10,8 +10,8 @@ En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pon
 4. **Diagnostica y propone** el parche de código listo para aplicar.
 
 ## 🚀 Demostraciones en Vivo
-Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-studio/buglens-reproducer/issues):
-* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-studio/buglens-reproducer/issues/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
+Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-atelier/buglens-reproducer/issues):
+* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-atelier/buglens-reproducer/issues/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
 * **[Issue #3](https://github.com/Neverland-atelier/buglens-reproducer/issues/3), [Issue #2](https://github.com/Neverland-atelier/buglens-reproducer/issues/2) y [Issue #1](https://github.com/Neverland-atelier/buglens-reproducer/issues/1):** Pruebas de validación multi-archivo en distintos módulos.
 
 ## 📦 Cómo instalar BugLens en tu propio repositorio
