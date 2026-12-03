@@ -12,7 +12,7 @@ En proyectos de software reales, los usuarios suelen reportar errores de forma d
 4. **Verificación y Diagnóstico:** El entorno CI ejecuta la suite de pruebas y publica automáticamente un comentario en el *Issue* con el código del test generado y la traza de ejecución.
 
 ## 🚀 Demostración en Vivo
-Puedes ver a **BugLens** en acción en el [Issue #1 de este repositorio](https://github2.com/Neverland-studio/buglens-reproducer/issues/1), donde el bot detectó y reprodujo automáticamente una falta de validación en el cálculo de becas universitarias.
+Puedes ver a **BugLens** en acción en el [Issue #1 de este repositorio](https://github.com/Neverland-studio/buglens-reproducer/issues/1), donde el bot detectó y reprodujo automáticamente una falta de validación en el cálculo de becas universitarias.
 
 ## 🛠️ Tecnologías Utilizadas
 * **Lenguaje:** Python 3.11
