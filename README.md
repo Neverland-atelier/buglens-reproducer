@@ -1,4 +1,4 @@
-# 🔍 BugLens v2.0 — Reproductor Automático de Bugs y Auto-Fix con IA
+# 🔍 BugLens — Reproductor Automático de Bugs y Auto-Fix con IA
 
 **BugLens** es una *GitHub Action* lista para producción que transforma reportes de errores escritos en lenguaje natural (Issues) en **pruebas unitarias ejecutables (`pytest` / `node:test`)**, identifica la causa raíz y propone la solución en código automáticamente usando **Google Gemini**.
 
@@ -11,8 +11,8 @@ En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pon
 
 ## 🚀 Demostraciones en Vivo
 Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-studio/buglens-reproducer/issues):
-* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](/Neverland-studio/buglens-reproducer/issues/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
-* **[Issue #2](/Neverland-studio/buglens-reproducer/issues/2) y [Issue #1](/Neverland-studio/buglens-reproducer/issues/1):** Pruebas de validación multi-archivo en distintos módulos.
+* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-studio/buglens-reproducer/issues/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
+* **[Issue #3](https://github.com/Neverland-studio/buglens-reproducer/issues/3), [Issue #2](https://github.com/Neverland-studio/buglens-reproducer/issues/2) y [Issue #1](https://github.com/Neverland-studio/buglens-reproducer/issues/1):** Pruebas de validación multi-archivo en distintos módulos.
 
 ## 📦 Cómo instalar BugLens en tu propio repositorio
 Agrega un archivo `.github/workflows/buglens.yml` en tu proyecto con este contenido y guarda tu `GEMINI_API_KEY` en los *Secrets* de tu repositorio:
