@@ -1,21 +1,42 @@
-# 🔍 BugLens — Reproductor Automático de Bugs con IA
+# 🔍 BugLens v2.0 — Reproductor Automático de Bugs y Auto-Fix con IA
 
-**BugLens** es una herramienta de automatización para *GitHub Actions* que transforma reportes de errores escritos en lenguaje natural (Issues) en **pruebas unitarias ejecutables (`pytest`)** que reproducen y confirman el fallo automáticamente.
+**BugLens** es una *GitHub Action* lista para producción que transforma reportes de errores escritos en lenguaje natural (Issues) en **pruebas unitarias ejecutables (`pytest` / `node:test`)**, identifica la causa raíz y propone la solución en código automáticamente usando **Google Gemini**.
 
 ## 🎯 ¿Qué problema resuelve?
-En proyectos de software reales, los usuarios suelen reportar errores de forma descriptiva (*"cuando ingreso un valor negativo el sistema no falla"*), pero los desarrolladores pierden horas intentando recrear las condiciones exactas del error. BugLens aplica el método científico de forma automatizada: **lee la hipótesis (el Issue), diseña el experimento (el test unitario) y ejecuta la comprobación en un entorno aislado.**
+En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pongo un descuento negativo el sistema me cobra de más"*), y los desarrolladores pierden horas recreando el error. BugLens automatiza el método científico en el flujo de desarrollo:
+1. **Analiza** todo el repositorio multi-lenguaje (Python, JavaScript y TypeScript).
+2. **Sintetiza** una prueba unitaria aislada que reproduce el escenario exacto del fallo.
+3. **Ejecuta** el test en la nube para confirmar científicamente que el bug existe.
+4. **Diagnostica y propone** el parche de código listo para aplicar.
 
-## ⚙️ Arquitectura y Flujo de Trabajo
-1. **Detección del Evento:** Un usuario abre un nuevo *Issue* describiendo un comportamiento inesperado.
-2. **Análisis Semántico:** Un flujo de *GitHub Actions* captura el título, la descripción del reporte y el código fuente del repositorio, enviándolos a través de la API de **Google Gemini**.
-3. **Generación de Prueba:** El motor en Python (`reproducer.py`) sintetiza un test aislado utilizando `pytest` diseñado para validar el comportamiento esperado.
-4. **Verificación y Diagnóstico:** El entorno CI ejecuta la suite de pruebas y publica automáticamente un comentario en el *Issue* con el código del test generado y la traza de ejecución.
+## 🚀 Demostraciones en Vivo
+Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com):
+* **[Issue #4 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/4):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
+* **[Issue #2](https://github.com/2) y [Issue #1](https://github.com/1):** Pruebas de validación multi-archivo en distintos módulos.
 
-## 🚀 Demostración en Vivo
-Puedes ver a **BugLens** en acción en el [Issue #1 de este repositorio](https://github.com/Neverland-studio/buglens-reproducer/issues/1), donde el bot detectó y reprodujo automáticamente una falta de validación en el cálculo de becas universitarias.
+## 📦 Cómo instalar BugLens en tu propio repositorio
+Agrega un archivo `.github/workflows/buglens.yml` en tu proyecto con este contenido y guarda tu `GEMINI_API_KEY` en los *Secrets* de tu repositorio:
+
+```yaml
+name: BugLens Auto-Reproducer
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+  contents: read
+jobs:
+  reproduce-bug:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Neverland-studio/buglens-reproducer@v2.0.0
+        with:
+          gemini_api_key: \${{ secrets.GEMINI_API_KEY }}
+          github_token: \${{ secrets.GITHUB_TOKEN }}
+```
 
 ## 🛠️ Tecnologías Utilizadas
-* **Lenguaje:** Python 3.11
-* **Testing Framework:** Pytest
-* **Inteligencia Artificial:** Google GenAI SDK (`gemini-3.5-flash-lite`)
-* **Automatización CI/CD:** GitHub Actions
+* **Lenguajes soportados:** Python (`pytest`), JavaScript y TypeScript (`node:test`)
+* **Inteligencia Artificial:** Google GenAI SDK (`gemini-3.5-flash-lite` con salida JSON estructurada)
+* **Infraestructura:** GitHub Actions (Composite Action)
