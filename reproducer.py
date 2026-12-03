@@ -12,7 +12,6 @@ client = genai.Client(api_key=api_key)
 issue_titulo = os.environ.get("ISSUE_TITLE", "Error reportado")
 issue_cuerpo = os.environ.get("ISSUE_BODY", "")
 
-# 1. Escaneamos archivos Python y JavaScript/TypeScript del proyecto
 archivos_codigo = ""
 extensiones = ["**/*.py", "**/*.js", "**/*.ts"]
 ignorados = ["reproducer.py", "test_bug.py", "test_bug.js", "node_modules", "venv", "__pycache__", ".github"]
@@ -31,7 +30,6 @@ for ext in extensiones:
 if not archivos_codigo:
     raise ValueError("No se encontraron archivos compatibles (.py, .js, .ts) para analizar.")
 
-# 2. Le pedimos a Gemini el test de reproducción + la explicación y solución propuesta
 prompt = f"""
 Eres un ingeniero principal de QA y arquitectura de software.
 Un usuario reportó este bug en un repositorio:
@@ -41,21 +39,21 @@ Descripción: {issue_cuerpo}
 Archivos del repositorio:
 {archivos_codigo}
 
-Responde ÚNICAMENTE con un objeto JSON válido (sin bloques markdown ```json) con exactamente estas 4 claves:
-1. "lenguaje": "python" o "javascript" según el archivo afectado.
-2. "test_code": Código puro del test que reproduce el fallo. Si es Python usa `pytest`. Si es JavaScript usa el módulo nativo `import test from 'node:test'; import assert from 'node:assert';` y `createRequire` si necesita importar CommonJS. El test debe PASAR si el código estuviera bien, y FALLAR con el código actual.
-3. "causa_raiz": Explicación breve y clara (máximo 3 líneas en español) de en qué archivo y línea ocurre el bug.
-4. "solucion_sugerida": El bloque de código corregido listo para reemplazar la función dañada.
+Genera un objeto JSON con exactamente estas 4 claves:
+- "lenguaje": "python" o "javascript" según el archivo afectado.
+- "test_code": Código completo y sintácticamente perfecto del test unitario (si es Python usa `pytest` con una función llamada `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR si el código estuviera bien, y FALLAR con el código actual con bug.
+- "causa_raiz": Explicación breve y clara (máximo 3 líneas en español) de en qué archivo y función ocurre el bug.
+- "solucion_sugerida": El bloque de código corregido listo para reemplazar la función dañada.
 """
 
-print("🤖 Analizando código multi-lenguaje y sintetizando diagnóstico...")
+print("🤖 Analizando código multi-lenguaje con salida JSON estructurada...")
 response = client.models.generate_content(
     model="gemini-3.5-flash-lite",
     contents=prompt,
+    config={"response_mime_type": "application/json"},
 )
 
-texto_limpio = response.text.replace("```json", "").replace("```", "").strip()
-datos = json.loads(texto_limpio)
+datos = json.loads(response.text)
 
 lang = datos.get("lenguaje", lenguaje_detectado).lower()
 test_filename = "test_bug.js" if lang == "javascript" else "test_bug.py"
