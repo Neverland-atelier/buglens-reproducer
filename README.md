@@ -1,42 +1,43 @@
-# 🔍 BugLens — Reproductor Automático de Bugs y Auto-Fix con IA
+# 🔍 BugLens — Reproductor Automático de Bugs, Triaje y Auto-PR con IA
 
-**BugLens** es una *GitHub Action* lista para producción que transforma reportes de errores escritos en lenguaje natural (Issues) en **pruebas unitarias ejecutables (`pytest` / `node:test`)**, identifica la causa raíz y propone la solución en código automáticamente usando **Google Gemini**.
+**BugLens** es una *GitHub Action* lista para producción que automatiza el ciclo completo de respuesta ante errores: lee reportes escritos en lenguaje natural (Issues), **sintetiza y ejecuta pruebas unitarias (`pytest` / `node:test`)**, clasifica el reporte con etiquetas, diagnostica la causa raíz y **propone el parche de código** usando **Google Gemini**.
 
-## 🎯 ¿Qué problema resuelve?
-En proyectos reales, los usuarios reportan fallos de forma descriptiva (*"si pongo un descuento negativo el sistema me cobra de más"*), y los desarrolladores pierden horas recreando el error. BugLens automatiza el método científico en el flujo de desarrollo:
-1. **Analiza** todo el repositorio multi-lenguaje (Python, JavaScript y TypeScript).
-2. **Sintetiza** una prueba unitaria aislada que reproduce el escenario exacto del fallo.
-3. **Ejecuta** el test en la nube para confirmar científicamente que el bug existe.
-4. **Diagnostica y propone** el parche de código listo para aplicar.
+## 🚀 Características Principales
+* **Análisis Multi-Lenguaje:** Escanea proyectos en **Python** (`pytest`), **JavaScript** y **TypeScript** (`node:test`) con límite inteligente de contexto para optimizar el consumo de tokens.
+* **Reproducción Científica:** Genera y ejecuta un test unitario aislado para confirmar si el bug reportado es real.
+* **Triaje y Etiquetado Automático:** Clasifica el Issue con `bug-confirmed` o `unconfirmed`.
+* **Bilingüe Nativo:** Detecta el idioma del reporte (Español o Inglés) y genera todo el diagnóstico en ese mismo idioma.
+* **Protección Anti-Spam:** Configurado para ejecutarse únicamente con reportes de colaboradores autorizados o mediante la etiqueta manual `buglens`, protegiendo la cuota de API en repositorios públicos.
 
-## 🚀 Demostraciones en Vivo
-Puedes revisar todas las pruebas reales ejecutadas automáticamente en la pestaña [Issues de este repositorio](https://github.com/Neverland-atelier/buglens-reproducer/issues):
-* **[Issue #5 (BugLens v2.0 — Diagnóstico completo + Auto-Fix)](https://github.com/Neverland-atelier/buglens-reproducer/issues/5):** Detección de error lógico en `tienda.py`, generación de test `pytest` y propuesta de código corregido en ~27 segundos.
-* **[Issue #4](https://github.com/Neverland-atelier/buglens-reproducer/issues/4), [Issue #3](https://github.com/Neverland-atelier/buglens-reproducer/issues/3) y [Issue #2](https://github.com/Neverland-atelier/buglens-reproducer/issues/2):** Pruebas de validación multi-archivo en distintos módulos.
+## 🧪 Demostraciones en Vivo
+Explora las ejecuciones reales en este repositorio:
+* **[Pestaña de Issues](/Neverland-atelier/buglens-reproducer/issues):** Pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
 
-## 📦 Cómo instalar BugLens en tu propio repositorio
-Agrega un archivo `.github/workflows/buglens.yml` en tu proyecto con este contenido y guarda tu `GEMINI_API_KEY` en los *Secrets* de tu repositorio:
+## 📦 Cómo instalar BugLens en tu repositorio
+Crea el archivo `.github/workflows/buglens.yml` en tu proyecto y guarda tu `GEMINI_API_KEY` en los *Secrets* del repositorio:
 
 ```yaml
 name: BugLens Auto-Reproducer
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 permissions:
   issues: write
-  contents: read
+  contents: write
+  pull-requests: write
 jobs:
   reproduce-bug:
+    if: github.event.issue.author_association == 'OWNER' || github.event.issue.author_association == 'COLLABORATOR' || github.event.label.name == 'buglens'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Neverland-atelier/buglens-reproducer@v2.0.0
+      - uses: Neverland-atelier/buglens-reproducer@1.0.0
         with:
-          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          gemini_api_key: \${{ secrets.GEMINI_API_KEY }}
+          github_token: \${{ secrets.GITHUB_TOKEN }}
 ```
 
-## 🛠️ Tecnologías Utilizadas
-* **Lenguajes soportados:** Python (`pytest`), JavaScript y TypeScript (`node:test`)
+## 🛠️ Stack Tecnológico
+* **Lenguajes Soportados:** Python (`pytest`), JavaScript y TypeScript (`node:test`)
 * **Inteligencia Artificial:** Google GenAI SDK (`gemini-3.5-flash-lite` con salida JSON estructurada)
-* **Infraestructura:** GitHub Actions (Composite Action)
+* **Automatización CI/CD:** GitHub Actions (Composite Action)
