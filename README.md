@@ -11,7 +11,7 @@
 
 ## 🧪 Demostraciones en Vivo
 Explora las ejecuciones reales en este repositorio:
-* **[Pestaña de Issues](/Neverland-atelier/buglens-reproducer/issues):** Pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
+* **[Pestaña de Issues](https://github.com/Neverland-atelier/buglens-reproducer/issues):** Pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
 
 ## 📦 Cómo instalar BugLens en tu repositorio
 Crea el archivo `.github/workflows/buglens.yml` en tu proyecto y guarda tu `GEMINI_API_KEY` en los *Secrets* del repositorio:
