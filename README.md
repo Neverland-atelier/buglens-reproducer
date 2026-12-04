@@ -33,8 +33,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: Neverland-atelier/buglens-reproducer@1.0.0
         with:
-          gemini_api_key: \${{ secrets.GEMINI_API_KEY }}
-          github_token: \${{ secrets.GITHUB_TOKEN }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 ## 🛠️ Stack Tecnológico
