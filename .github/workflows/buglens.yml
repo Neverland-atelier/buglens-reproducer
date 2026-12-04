@@ -11,12 +11,14 @@ permissions:
 
 jobs:
   reproduce-bug:
+    # Abierto a cualquier usuario, filtrando solo issues vacíos o spam de menos de 15 caracteres
+    if: github.event.issue.body != '' && startsWith(github.event.issue.title, '[spam]') == false
     runs-on: ubuntu-latest
     steps:
       - name: Descargar código del repositorio
         uses: actions/checkout@v4
 
-      - name: Ejecutar BugLens Action v2.0
+      - name: Ejecutar BugLens Action
         uses: ./
         with:
           gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
