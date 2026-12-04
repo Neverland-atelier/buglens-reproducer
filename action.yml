@@ -1,5 +1,5 @@
 name: 'BugLens AI Bug Reproducer & Auto-PR'
-description: 'Reproduce bugs reportados en Issues (Python/JS), etiqueta el Issue, aplica el parche y abre un Pull Request automático con el test.'
+description: 'Reproduce bugs en Issues (Python/JS) con IA, etiqueta el reporte y abre un Pull Request con el fix.'
 author: 'Neverland-atelier'
 branding:
   icon: 'search'
