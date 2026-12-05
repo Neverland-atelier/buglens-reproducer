@@ -10,8 +10,14 @@
 * **Protección Anti-Spam:** Configurado para ejecutarse únicamente con reportes de colaboradores autorizados o mediante la etiqueta manual `buglens`, protegiendo la cuota de API en repositorios públicos.
 
 ## 🧪 Demostraciones en Vivo
-Explora las ejecuciones reales en este repositorio:
-* **[Pestaña de Issues](https://github.com/Neverland-atelier/buglens-reproducer/issues):** Pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
+
+Explora las ejecuciones reales verificadas en este repositorio:
+
+* 🐍 **Auditoría de lógica en Python (`pytest`):** [Issue #12 — Validación de descuentos en `tienda.py`](https://github.com/Neverland-atelier/buglens-reproducer/issues/12) (`bug-confirmed`)
+* 🟨 **Detección de función faltante en JavaScript (`node:test`):** [Issue #13 — Función `sumar` en `calculadora.js`](https://github.com/Neverland-atelier/buglens-reproducer/issues/13) (`bug-confirmed`)
+* 🟠 **Descarte de falso reporte (`node:test`):** [Issue #14 — Verificación de división exacta en `calculadora.js`](https://github.com/Neverland-atelier/buglens-reproducer/issues/14) (`unconfirmed`)
+* 📂 **[Pestaña de Issues](https://github.com/Neverland-atelier/buglens-reproducer/issues):** Más pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
+
 
 ## 📦 Cómo instalar BugLens en tu repositorio
 Crea el archivo `.github/workflows/buglens.yml` en tu proyecto y guarda tu `GEMINI_API_KEY` en los *Secrets* del repositorio:
