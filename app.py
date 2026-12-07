@@ -26,4 +26,22 @@ def procesar_nota_final(datos_estudiante):
     """
     notas = datos_estudiante["notas"]
     return round(sum(notas) / len(notas), 2)
-         
+         import time
+
+
+class GestorCuposBeca:
+
+    def __init__(self, cupos_disponibles):
+        self.cupos = cupos_disponibles
+
+    def asignar_cupo(self, estudiante):
+        """
+        Asigna 1 cupo si hay disponibilidad.
+        Simula una consulta a base de datos con un pequeño retraso.
+        """
+        if self.cupos > 0:
+            # Simula latencia de red o consulta a base de datos
+            time.sleep(0.05)
+            self.cupos -= 1
+            return True
+        return False
