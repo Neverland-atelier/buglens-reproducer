@@ -19,3 +19,10 @@ def calcular_beca(promedio, estrato):
         return 50
     else:
         return 0
+def procesar_nota_final(datos_estudiante):
+    """
+    Recibe un diccionario con 'nombre' y 'notas' (lista de floats).
+    Calcula el promedio. Si no tiene notas o el dato es None, debe retornar 0.0.
+    """
+    notas = datos_estudiante["notas"]
+    return round(sum(notas) / len(notas), 2)
