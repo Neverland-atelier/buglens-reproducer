@@ -26,24 +26,4 @@ def procesar_nota_final(datos_estudiante):
     """
     notas = datos_estudiante["notas"]
     return round(sum(notas) / len(notas), 2)
-          # 1. Asegúrate de tener permisos de escritura arriba en tu workflow:
-      # permissions:
-      #   contents: write
-      #   pull-requests: write
-      #   issues: write
-
-      # 2. Agrega este paso al final, después de que tu script modifique el archivo:
-      - name: Crear Pull Request Automático
-        if: success()
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "fix: parche automático generado por BugLens para issue #${{ github.event.issue.number }}"
-          title: "🤖 BugLens Auto-Fix: ${{ github.event.issue.title }}"
-          body: |
-            Este Pull Request fue generado automáticamente por **BugLens**.
-            
-            - **Issue resuelto:** Closes #${{ github.event.issue.number }}
-            - **Verificación:** Test de reproducción ejecutado y confirmado antes del parche.
-          branch: buglens/fix-issue-${{ github.event.issue.number }}
-          delete-branch: true
+         
