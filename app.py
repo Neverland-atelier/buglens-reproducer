@@ -1,3 +1,6 @@
+import time
+
+
 def calcular_beca(promedio, estrato):
     """
     Calcula el porcentaje de beca universitaria (0 a 100).
@@ -9,16 +12,18 @@ def calcular_beca(promedio, estrato):
     """
     if promedio > 5.0:
         raise ValueError("El promedio no puede ser mayor a 5.0")
-    
+
     # BUG OCULTO A PROPÓSITO: No validamos promedios negativos!
     # Si alguien mete -4.8, el código no lanza error.
-    
+
     if promedio >= 4.5 and estrato <= 2:
         return 100
     elif promedio >= 4.0:
         return 50
     else:
         return 0
+
+
 def procesar_nota_final(datos_estudiante):
     """
     Recibe un diccionario con 'nombre' y 'notas' (lista de floats).
@@ -26,7 +31,6 @@ def procesar_nota_final(datos_estudiante):
     """
     notas = datos_estudiante["notas"]
     return round(sum(notas) / len(notas), 2)
-         import time
 
 
 class GestorCuposBeca:
@@ -45,6 +49,8 @@ class GestorCuposBeca:
             self.cupos -= 1
             return True
         return False
+
+
 def procesar_compra_con_cupon(monto, cupon):
     """
     Aplica un cupón de descuento al monto de una compra.
