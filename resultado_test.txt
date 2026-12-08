@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/buglens-reproducer/buglens-reproducer
+plugins: anyio-4.16.0
+collected 1 item
+
+test_bug.py F                                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_reproducir_bug ______________________________
+
+    def test_reproducir_bug():
+        # Debe normalizar a mayúsculas y aplicar descuento
+>       assert procesar_compra_con_cupon(100, "beca20") == 80.0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_bug.py:6: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+monto = 100, cupon = 'beca20'
+
+    def procesar_compra_con_cupon(monto, cupon):
+        """
+        Aplica un cupón de descuento al monto de una compra.
+        Cupones válidos: 'BECA20' (20% descuento), 'ESTUDIANTE50' (50% descuento).
+        El monto nunca puede ser negativo y el total final no puede ser menor a 0.
+        """
+        if monto < 0:
+            raise ValueError("El monto de la compra no puede ser negativo")
+    
+        descuentos = {
+            "BECA20": 0.20,
+            "ESTUDIANTE50": 0.50
+        }
+    
+        # Bug intencional: no normaliza mayúsculas/minúsculas y acepta cupones falsos sin avisar
+>       porcentaje = descuentos[cupon]
+                     ^^^^^^^^^^^^^^^^^
+E       KeyError: 'beca20'
+
+app.py:69: KeyError
+=========================== short test summary info ============================
+FAILED test_bug.py::test_reproducir_bug - KeyError: 'beca20'
+============================== 1 failed in 0.02s ===============================
