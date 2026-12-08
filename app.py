@@ -45,3 +45,21 @@ class GestorCuposBeca:
             self.cupos -= 1
             return True
         return False
+def procesar_compra_con_cupon(monto, cupon):
+    """
+    Aplica un cupón de descuento al monto de una compra.
+    Cupones válidos: 'BECA20' (20% descuento), 'ESTUDIANTE50' (50% descuento).
+    El monto nunca puede ser negativo y el total final no puede ser menor a 0.
+    """
+    if monto < 0:
+        raise ValueError("El monto de la compra no puede ser negativo")
+
+    descuentos = {
+        "BECA20": 0.20,
+        "ESTUDIANTE50": 0.50
+    }
+
+    # Bug intencional: no normaliza mayúsculas/minúsculas y acepta cupones falsos sin avisar
+    porcentaje = descuentos[cupon]
+    total = monto - (monto * porcentaje)
+    return round(total, 2)
