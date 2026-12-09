@@ -110,3 +110,22 @@ class TaquillaConcierto:
             self.boletas -= cantidad
             return True
         return False
+class PuntosLealtad:
+
+    def __init__(self, puntos_iniciales):
+        self.puntos = puntos_iniciales
+
+    def canjear_premio(self, costo_puntos):
+        """
+        Canjea un premio descontando puntos si el usuario tiene saldo suficiente.
+        Simula la validación con el servidor mediante una breve latencia.
+        """
+        if costo_puntos <= 0:
+            raise ValueError("El costo en puntos debe ser positivo")
+
+        if self.puntos >= costo_puntos:
+            # Simula latencia de red al validar el canje
+            time.sleep(0.05)
+            self.puntos -= costo_puntos
+            return True
+        return False
