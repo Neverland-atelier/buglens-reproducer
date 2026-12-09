@@ -69,3 +69,25 @@ def procesar_compra_con_cupon(monto, cupon):
     porcentaje = descuentos[cupon]
     total = monto - (monto * porcentaje)
     return round(total, 2)
+import time
+
+
+class BilleteraDigital:
+
+    def __init__(self, saldo_inicial):
+        self.saldo = saldo_inicial
+
+    def retirar_dinero(self, monto):
+        """
+        Retira dinero de la billetera si hay saldo suficiente.
+        Simula la verificación con el banco mediante una breve latencia.
+        """
+        if monto <= 0:
+            raise ValueError("El monto debe ser positivo")
+
+        if self.saldo >= monto:
+            # Simula latencia de red al validar la transacción
+            time.sleep(0.05)
+            self.saldo -= monto
+            return True
+        return False
