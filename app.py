@@ -91,3 +91,22 @@ class BilleteraDigital:
             self.saldo -= monto
             return True
         return False
+class TaquillaConcierto:
+
+    def __init__(self, boletas_disponibles):
+        self.boletas = boletas_disponibles
+
+    def comprar_boleta(self, cantidad):
+        """
+        Vende la cantidad solicitada de boletas si hay inventario suficiente.
+        Simula la consulta al servidor de pagos con una breve latencia.
+        """
+        if cantidad <= 0:
+            raise ValueError("La cantidad de boletas debe ser mayor a cero")
+
+        if self.boletas >= cantidad:
+            # Simula latencia de red al procesar el pago
+            time.sleep(0.05)
+            self.boletas -= cantidad
+            return True
+        return False
