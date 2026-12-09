@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/runner/work/buglens-reproducer/buglens-reproducer
+plugins: anyio-4.16.0
+collected 1 item
+
+test_bug.py F                                                            [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_reproducir_bug ______________________________
+
+    def test_reproducir_bug():
+        taquilla = TaquillaConcierto(1)
+        resultados = []
+    
+        def comprar():
+            res = taquilla.comprar_boleta(1)
+            resultados.append(res)
+    
+        hilo1 = threading.Thread(target=comprar)
+        hilo2 = threading.Thread(target=comprar)
+    
+        hilo1.start()
+        hilo2.start()
+    
+        hilo1.join()
+        hilo2.join()
+    
+>       assert taquilla.boletas >= 0
+E       assert -1 >= 0
+E        +  where -1 = <app.TaquillaConcierto object at 0x78718ddde150>.boletas
+
+test_bug.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED test_bug.py::test_reproducir_bug - assert -1 >= 0
+ +  where -1 = <app.TaquillaConcierto object at 0x78718ddde150>.boletas
+============================== 1 failed in 0.08s ===============================
