@@ -129,3 +129,16 @@ class PuntosLealtad:
             self.puntos -= costo_puntos
             return True
         return False
+
+class CarritoCompras:
+    def __init__(self, usuario: str, cupones_aplicados=[]):
+        self.usuario = usuario
+        self.cupones_aplicados = cupones_aplicados
+        self.total = 100.0
+
+    def aplicar_cupon(self, codigo_cupon: str, descuento: float):
+        if codigo_cupon in self.cupones_aplicados:
+            raise ValueError("Este cupón ya fue utilizado.")
+        self.cupones_aplicados.append(codigo_cupon)
+        self.total -= descuento
+        return self.total
