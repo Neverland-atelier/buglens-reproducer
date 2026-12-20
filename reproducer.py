@@ -64,6 +64,16 @@ test_filename = "test_bug.js" if lang == "javascript" else "test_bug.py"
 with open(test_filename, "w", encoding="utf-8") as f:
     f.write(datos["test_code"].strip() + "\n")
 
+import difflib
+archivo = datos.get("archivo_afectado", "").lstrip("./")
+if os.path.exists(archivo) and datos.get("archivo_corregido"):
+    with open(archivo, "r", encoding="utf-8") as orig_f:
+        orig_lines = orig_f.read().splitlines()
+    fixed_lines = (datos["archivo_corregido"].strip() + "\n").splitlines()
+    diff_out = list(difflib.unified_diff(orig_lines, fixed_lines, fromfile=f"{archivo} (original)", tofile=f"{archivo} (patched)", lineterm=""))
+    with open("patch_diff.txt", "w", encoding="utf-8") as df:
+        df.write("\n".join(diff_out))
+
 with open("diagnostico_ia.json", "w", encoding="utf-8") as f:
     json.dump(datos, f, ensure_ascii=False, indent=2)
 
