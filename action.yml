@@ -64,7 +64,7 @@ runs:
           if [[ "$TEST_PATH" == *.js ]]; then
             node --test "$TEST_PATH" > recheck_output.txt 2>&1
           else
-            pytest "$TEST_PATH" > recheck_output.txt 2>&1
+            python -m pytest "$TEST_PATH" > recheck_output.txt 2>&1
           fi
           RECHECK_CODE=$?
           set -e
