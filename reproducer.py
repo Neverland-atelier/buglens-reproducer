@@ -14,7 +14,7 @@ issue_cuerpo = os.environ.get("ISSUE_BODY", "")
 
 archivos_codigo = ""
 extensiones = ["**/*.py", "**/*.js", "**/*.ts"]
-ignorados = ["reproducer.py", "test_bug.py", "test_bug.js", "tests/", "node_modules", "venv", "__pycache__", ".github"]
+ignorados = ["reproducer.py", "apply_patch.py", "test_bug.py", "test_bug.js", "tests/", "node_modules", "venv", "__pycache__", ".github"]
 
 lenguaje_detectado = "python"
 
