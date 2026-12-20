@@ -14,7 +14,7 @@ issue_cuerpo = os.environ.get("ISSUE_BODY", "")
 
 archivos_codigo = ""
 extensiones = ["**/*.py", "**/*.js", "**/*.ts"]
-ignorados = ["reproducer.py", "apply_patch.py", "test_bug.py", "test_bug.js", "tests/", "node_modules", "venv", "__pycache__", ".github"]
+ignorados = ["reproducer.py", "test_bug.py", "test_bug.js", "tests/", "node_modules", "venv", "__pycache__", ".github"]
 
 lenguaje_detectado = "python"
 
@@ -44,7 +44,7 @@ Genera un objeto JSON con exactamente estas 6 claves:
 - "idioma": "en" si el Issue está en inglés, o "es" si está en español.
 - "lenguaje": "python" o "javascript" según el archivo afectado.
 - "archivo_afectado": ruta exacta del archivo con el error (ejemplo: "juego.py" o "calculadora.js").
-- "test_code": Código completo y sintácticamente perfecto del test unitario (INCLUYENDO SIEMPRE la sentencia `import` o `from <modulo> import <clase_o_funcion>` arriba, para evitar `NameError`) (si es Python usa `pytest` con `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR cuando el código esté arreglado, y FALLAR con el código actual con bug.
+- "test_code": Código completo y sintácticamente perfecto del test unitario (si es Python usa `pytest` con `def test_reproducir_bug():`; si es JavaScript usa `node:test` y `node:assert`). El test debe PASAR cuando el código esté arreglado, y FALLAR con el código actual con bug.
 - "causa_raiz": Explicación clara (máximo 3 líneas, en el mismo idioma del Issue) de en qué archivo y función ocurre el bug.
 - "archivo_corregido": El contenido COMPLETO y funcional del archivo afectado con el bug ya corregido (manteniendo sus demás funciones intactas).
 """
@@ -63,16 +63,6 @@ test_filename = "test_bug.js" if lang == "javascript" else "test_bug.py"
 
 with open(test_filename, "w", encoding="utf-8") as f:
     f.write(datos["test_code"].strip() + "\n")
-
-import difflib
-archivo = datos.get("archivo_afectado", "").lstrip("./")
-if os.path.exists(archivo) and datos.get("archivo_corregido"):
-    with open(archivo, "r", encoding="utf-8") as orig_f:
-        orig_lines = orig_f.read().splitlines()
-    fixed_lines = (datos["archivo_corregido"].strip() + "\n").splitlines()
-    diff_out = list(difflib.unified_diff(orig_lines, fixed_lines, fromfile=f"{archivo} (original)", tofile=f"{archivo} (patched)", lineterm=""))
-    with open("patch_diff.txt", "w", encoding="utf-8") as df:
-        df.write("\n".join(diff_out))
 
 with open("diagnostico_ia.json", "w", encoding="utf-8") as f:
     json.dump(datos, f, ensure_ascii=False, indent=2)
