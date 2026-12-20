@@ -1,75 +1,49 @@
-# 🔍 BugLens — Autonomous Bug Reproducer, Triage & Verified Auto-PR Engine
+# 🔍 BugLens — Reproductor Automático de Bugs, Triaje y Auto-PR con IA
 
-🌐 **English** | 🇪🇸 **[Leer en Español](README.es.md)**
+**BugLens** es una *GitHub Action* lista para producción que automatiza el ciclo completo de respuesta ante errores: lee reportes escritos en lenguaje natural (Issues), **sintetiza y ejecuta pruebas unitarias (`pytest` / `node:test`)**, clasifica el reporte con etiquetas, diagnostica la causa raíz y **propone el parche de código** usando **Google Gemini**.
 
-**BugLens** is a production-ready GitHub Action that automates the entire incident-to-PR lifecycle: it reads natural-language bug reports from GitHub Issues, synthesizes and executes isolated unit tests (`pytest` / `node:test`), triages the issue with labels, diagnoses the root cause, and opens a **post-patch verified Pull Request** using Google Gemini.
+## 🚀 Características Principales
+* **Análisis Multi-Lenguaje:** Escanea proyectos en **Python** (`pytest`), **JavaScript** y **TypeScript** (`node:test`) con límite inteligente de contexto para optimizar el consumo de tokens.
+* **Reproducción Científica:** Genera y ejecuta un test unitario aislado para confirmar si el bug reportado es real.
+* **Triaje y Etiquetado Automático:** Clasifica el Issue con `bug-confirmed` o `unconfirmed`.
+* **Bilingüe Nativo:** Detecta el idioma del reporte (Español o Inglés) y genera todo el diagnóstico en ese mismo idioma.
+* **Protección Anti-Spam:** Configurado para ejecutarse únicamente con reportes de colaboradores autorizados o mediante la etiqueta manual `buglens`, protegiendo la cuota de API en repositorios públicos.
 
----
+## 🧪 Demostraciones en Vivo
 
-## Why BugLens? (Comparison)
+Explora las ejecuciones reales verificadas en este repositorio:
 
-| Capability | **BugLens (Execution + AI)** | Code Review Bots | Static Linters (Ruff/ESLint) | Manual QA Triage |
-| :--- | :--- | :---: | :---: | :---: |
-| **Natural-Language Issue Triage** | **Automated (`bug-confirmed`)** | — | — | Manual |
-| **Isolated Reproduction Test Synthesis** | **Automated (`pytest` / `node:test`)** | — | — | Manual |
-| **Pre-Patch Failure Proof** | **Executes & Captures Stack Trace** | — | — | Manual |
-| **Post-Patch Regression Verification** | **Re-runs Test Before Opening PR** | — | — | Manual |
-| **Unified Diff & Root Cause Report** | **Automated** | Partial | — | Manual |
-| **Bilingual Support (EN / ES)** | **Native Detection** | Partial | — | — |
+* 🐍 **Auditoría de lógica en Python (`pytest`):** [Issue #12 — Validación de descuentos en `tienda.py`](https://github.com/Neverland-atelier/buglens-reproducer/issues/12) (`bug-confirmed`)
+* 🟨 **Detección de función faltante en JavaScript (`node:test`):** [Issue #13 — Función `sumar` en `calculadora.js`](https://github.com/Neverland-atelier/buglens-reproducer/issues/13) (`bug-confirmed`)
+* 🟠 **Descarte de falso reporte (`node:test`):** [Issue #14 — Verificación de división exacta en `calculadora.js`](https://github.com/Neverland-atelier/buglens-reproducer/issues/14) (`unconfirmed`)
+* 📂 **[Pestaña de Issues](https://github.com/Neverland-atelier/buglens-reproducer/issues):** Más pruebas de detección en múltiples dominios (finanzas, videojuegos, validaciones matemáticas) en español e inglés.
 
----
 
-## Engineering Honesty & Design Boundaries
-
-BugLens prioritizes **empirical reproduction over blind code generation**:
-
-| What BugLens Guarantees (By Design) | What BugLens Does NOT Do (By Principle) |
-| :--- | :--- |
-| **Empirical Pre-Patch Confirmation:** Runs the generated test against current code first; labels `bug-confirmed` only if it genuinely fails. | **No Unverified Pull Requests:** If a synthesized patch fails the post-fix regression test re-run, BugLens blocks PR creation and flags manual review. |
-| **Minimal Unified Diffs:** Displays exact line changes (`difflib`) in the issue comment while keeping full files collapsible. | **No Full-Repo Heavy Builds:** Optimized for single-file or localized logic bugs within token context limits; does not spin up multi-container databases. |
-| **Anti-Spam Execution Guard:** Runs only for authorized collaborators or explicit `buglens` labels to protect API quotas on public repositories. | **No Auto-Merge:** Always leaves final human review and merge approval to repository maintainers. |
-
----
-
-## Architecture & Verification Loop
-
-```mermaid
-flowchart TD
-    A[GitHub Issue Opened / Labeled] --> B[Context Scanner .py / .js / .ts]
-    B --> C[Gemini Root Cause & Test Synthesis]
-    C --> D[Pre-Patch Test Execution]
-    D -->|Exit Code != 0: Bug Confirmed| E[Apply Patch & Compute Unified Diff]
-    D -->|Exit Code == 0: Unconfirmed| F[Label unconfirmed & Report]
-    E --> G[Post-Patch Regression Test Re-Run]
-    G -->|Passes: 0 Failures| H[Push Branch & Open Verified PR]
-    G -->|Fails| I[Block PR & Flag Manual Review]
-```
-
----
-
-## Quickstart (GitHub Actions Workflow)
-
-Create `.github/workflows/buglens.yml` in your repository:
+## 📦 Cómo instalar BugLens en tu repositorio
+Crea el archivo `.github/workflows/buglens.yml` en tu proyecto y guarda tu `GEMINI_API_KEY` en los *Secrets* del repositorio:
 
 ```yaml
 name: BugLens Auto-Reproducer
 on:
   issues:
     types: [opened, labeled]
-
 permissions:
-  contents: write
   issues: write
+  contents: write
   pull-requests: write
-
 jobs:
-  reproduce-and-fix:
-    if: github.event.label.name == 'buglens' || github.event.issue.author_association == 'OWNER'
+  reproduce-bug:
+    if: github.event.issue.author_association == 'OWNER' || github.event.issue.author_association == 'COLLABORATOR' || github.event.label.name == 'buglens'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Neverland-atelier/buglens-reproducer@main
+      - uses: Neverland-atelier/buglens-reproducer@1.0.0
         with:
-          gemini_api_key: \${{ secrets.GEMINI_API_KEY }}
-          github_token: \${{ secrets.GITHUB_TOKEN }}
+          gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+## 🛠️ Stack Tecnológico
+* **Lenguajes Soportados:** Python (`pytest`), JavaScript y TypeScript (`node:test`)
+* **Inteligencia Artificial:** Google GenAI SDK (`gemini-3.5-flash-lite` con salida JSON estructurada)
+* **Automatización CI/CD:** GitHub Actions (Composite Action)
